@@ -1,0 +1,20 @@
+﻿@if(Context.User.Identity.IsAuthenticated == false)
+{
+
+    //nunca llamamos a login el truco esta en llamar a la vista que tengamos con
+    //seguridad ahi aparecera el login
+    <li class="nav-item">
+        <a class="nav-link" asp-area="" asp-controller="Usuarios" asp-action="Perfil">Login</a>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link" asp-area="" asp-controller="Managed" asp-action="Logout">Logout
+            <span class="badge badge-secondary">
+                @Context.User.Identity.Name
+            </span>
+        </a>
+    </li>
+}
+)
